@@ -1,0 +1,114 @@
+float x1, x2, x3, y1, y2, y3, vx1, vx2, vx3, vy1, vy2, vy3, d = 5, c = 0;
+
+void setup() {
+  size(800, 600);
+    x1 = random(100, width-100);
+    y1 = random(100, height-100);
+    vx1 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+    vy1 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+    x2 = random(100, width-100);
+    y2 = random(100, height-100);
+    vx2 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+    vy2 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+    x3 = random(100, width-100);
+    y3 = random(100, height-100);
+    vx3 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+    vy3 = random(2, 5) * (random(1) < 0.5 ? -1 : 1);
+}
+
+void draw() {
+  background(0,255,255);
+  if(keyPressed){
+    if(key == 'r') c = 1;
+    else if(key == 'b') c = 2;
+    else c = 0;
+  }
+
+    x1 += vx1;
+    y1 += vy1;
+    x2 += vx2;
+    y2 += vy2;
+    x3 += vx3;
+    y3 += vy3;
+
+    float m = 5 * d;
+
+    if (x1 < m || x1 > width - m)  vx1 *= -1;
+    if (y1 < m || y1 > height - m) vy1 *= -1;
+    
+    if (x2 < m || x2 > width - m)  vx2 *= -1;
+    if (y2 < m || y2 > height - m) vy2 *= -1;
+    
+    if (x3 < m || x3 > width - m)  vx3 *= -1;
+    if (y3 < m || y3 > height - m) vy3 *= -1;
+    
+    if(mousePressed){
+      x2 = mouseX;
+      y2 = mouseY;
+    }
+
+    
+    kgj(x1, y1, d);
+    nsj(x2, y2, 0.5 * d);
+    ysh(x3, y3, 0.3 * d, c);
+}
+
+void kgj(float x, float y, float d) {
+  stroke(0);
+  fill(0, 200, 0);
+  rect(x - 2*d, y - 4*d, 4*d, 8*d); // body
+
+  rect(x - 2.5*d, y + 2*d, 5*d, 2*d); // feet
+
+  fill(0, 0, 0);
+  rect(x - d,   y - 3*d, 0.5*d, 0.5*d); // Leye
+  rect(x + 0.5*d, y - 3*d, 0.5*d, 0.5*d); // Reye
+  rect(x - 0.5*d, y - 2.5*d, d, d);      // nose
+  rect(x - d,   y - 2*d, 0.5*d, d);      // Lteeth
+  rect(x + 0.5*d, y - 2*d, 0.5*d, d);    // Rteeth
+}
+
+void nsj(float x, float y, float d) {
+  fill(167, 5 ,117);
+  ellipse(x - 6*d, y + 9*d, 8*d, 4*d);
+  ellipse(x + 6*d, y + 9*d, 8*d, 4*d); // 발
+
+  fill(251,129,213);
+  ellipse(x - 8*d, y + 2*d, 8*d ,4*d);
+  ellipse(x + 8*d, y + 2*d, 8*d ,4*d); // 팔
+
+  circle(x, y, 20*d); // 몸통
+
+  fill(249,61,191);
+  ellipse(x - 7*d, y + 2*d, 4*d, 2*d);
+  ellipse(x + 7*d, y + 2*d, 4*d, 2*d); // 볼
+
+  fill(224, 6 ,157);
+  ellipse(x, y + 5*d, 8*d, 4*d); // 입
+
+  fill(0,0,0);
+  ellipse(x - 3*d, y - 2*d, 4*d, 7*d);
+  ellipse(x + 3*d, y - 2*d, 4*d, 7*d); // 눈동자(검은부분)
+
+  fill(255,255,255);
+  circle(x - 3*d, y - 3.5*d, 3*d);
+  circle(x + 3*d, y - 3.5*d, 3*d); // 눈동자(흰부분)
+}
+
+void ysh(float x, float y, float d, float c) {
+  stroke(0, 25, 250);
+  if(c == 1) fill(255, 0, 0);
+  else if(c == 2) fill(0,0,255);
+  else fill(255);
+  ellipse(x, y, 60*d, 40*d); // 얼굴
+
+  fill(0, 0, 255);
+  circle(x - 20*d, y - 10*d, 5*d); // 왼쪽 눈
+  circle(x + 20*d, y - 10*d, 5*d); // 오른쪽 눈
+
+  fill(255, 0, 0);
+  circle(x, y + 10*d, 8*d); // 입
+
+  fill(0, 255, 0);
+  ellipse(x, y, 10*d, 5*d); // 코
+}
